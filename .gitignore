@@ -1,0 +1,13 @@
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.key
+.env*
+.DS_Store
+node_modules/
