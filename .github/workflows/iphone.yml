@@ -11,7 +11,7 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Check bundled catalog in WebKit
@@ -21,7 +21,7 @@ jobs:
           ENGINE=webkit node smoke.cjs
       - name: Compile and verify unsigned iPhone package
         run: bash unsigned.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: AuroraOS-unsigned-arm64
           path: build/AuroraOS.ipa*
@@ -33,10 +33,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: AuroraOS-unsigned-arm64
       - name: Publish verified package and matching sources

@@ -22,8 +22,9 @@ test "$(plutil -extract DTPlatformName raw "$app/Info.plist")" = iphoneos
 exe="$app/AuroraOS"
 test -x "$exe"
 file "$exe" | grep 'Mach-O 64-bit executable arm64'
-xcrun lipo -verify_arch arm64 "$exe"
-xcrun vtool -show-build "$exe" | grep -E 'platform[[:space:]]+IOS$'
+xcrun lipo "$exe" -verify_arch arm64
+xcrun vtool -show-build "$exe" | tee platform.txt
+grep -E 'platform[[:space:]]+IOS[[:space:]]*$' platform.txt
 test -s "$app/Assets.car"
 cmp "$app/index.html" "$OLDPWD/AuroraOS/index.html"
 test ! -e "$app/embedded.mobileprovision"
